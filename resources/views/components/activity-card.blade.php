@@ -3,7 +3,8 @@
 ])
 
 <article {{ $attributes->merge(['class' => 'group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300']) }}>
-    <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+    {{-- Rasio aspect-video menjaga gambar tetap proporsional di semua ukuran kolom --}}
+    <div class="relative aspect-video w-full overflow-hidden bg-surface-container">
         <img src="{{ asset($activity['image']) }}" alt="{{ $activity['alt'] }}" loading="lazy"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         <div class="absolute top-space-sm left-space-sm">
@@ -30,8 +31,9 @@
             </p>
         </div>
 
+        {{-- Perbesar area sentuh tautan lokasi kartu minimal 44px --}}
         <a href="{{ $activity['url'] }}"
-            class="flex items-center justify-between pt-space-xs text-on-surface-variant hover:text-primary transition-colors">
+            class="min-h-[44px] flex items-center justify-between gap-space-xs py-2 -my-1 text-on-surface-variant hover:text-primary transition-colors">
             <span class="font-label-sm text-label-sm">{{ $activity['location'] }}</span>
             <span
                 class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_right_alt</span>

@@ -26,7 +26,8 @@
 <body class="bg-surface font-body-md text-on-surface antialiased">
     <x-site-header :active-nav="$activeNav" />
 
-    <main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]">
+    {{-- Ganti 100vh dengan 100dvh agar tinggi layar penuh akurat di browser HP --}}
+    <main class="w-full pt-20 bg-surface min-h-[calc(100dvh-5rem)]">
         {{ $slot }}
     </main>
 

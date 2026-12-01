@@ -17,17 +17,16 @@
             description="Menelusuri sejarah dedikasi, arah perjuangan dakwah, pedoman organisasi, hingga struktur asatidz yang membina keharmonisan umat di RGTC Cakung Barat."
         >
             <x-slot:aside>
-                <div class="flex items-center gap-space-md bg-primary/80 backdrop-blur-sm px-space-lg py-space-md rounded-xl text-on-primary shadow-sm">
+                {{-- Grid responsif agar metrik banner tidak berdesakan di 320-390px --}}
+                <div class="grid grid-cols-1 min-[420px]:grid-cols-3 gap-3 sm:gap-space-md bg-primary/80 backdrop-blur-sm px-4 sm:px-space-lg py-space-md rounded-xl text-on-primary shadow-sm w-full lg:w-auto">
                     <div class="flex flex-col">
                         <span class="font-label-sm text-label-sm text-surface-dim uppercase">Tahun Berdiri</span>
                         <span class="font-headline-sm text-headline-sm text-tertiary-fixed">1998</span>
                     </div>
-                    <div class="w-px h-10 bg-on-primary-container/30"></div>
-                    <div class="flex flex-col">
+                    <div class="flex flex-col min-[420px]:border-x min-[420px]:border-on-primary-container/30 min-[420px]:px-space-md">
                         <span class="font-label-sm text-label-sm text-surface-dim uppercase">Daya Tampung</span>
                         <span class="font-headline-sm text-headline-sm text-surface-container-lowest">1.200 <span class="text-xs font-normal">Jamaah</span></span>
                     </div>
-                    <div class="w-px h-10 bg-on-primary-container/30"></div>
                     <div class="flex flex-col">
                         <span class="font-label-sm text-label-sm text-surface-dim uppercase">Status Lahan</span>
                         <span class="font-title-sm text-title-sm text-tertiary-fixed">Wakaf Sah</span>
@@ -39,7 +38,7 @@
         {{-- Interactive Sticky Tab Bar --}}
         <section class="sticky top-20 z-40 bg-surface-container-lowest shadow-sm">
             <div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin">
-                <div class="flex items-center gap-2 overflow-x-auto py-3" role="tablist" aria-label="Kategori Profil Masjid">
+                <div class="flex items-center gap-2 overflow-x-auto py-3 snap-x" role="tablist" aria-label="Kategori Profil Masjid">
                     @foreach ($tabs as $tab)
                         <button
                             type="button"
@@ -47,7 +46,7 @@
                             aria-selected="{{ $tab['active'] ? 'true' : 'false' }}"
                             data-tab-target="{{ $tab['id'] }}"
                             @class([
-                                'flex items-center gap-2 px-space-md py-2.5 rounded-lg font-label-lg text-label-lg whitespace-nowrap transition-all duration-200',
+                                'min-h-[44px] snap-start flex items-center gap-2 px-space-md py-2.5 rounded-lg font-label-lg text-label-lg whitespace-nowrap transition-all duration-200',
                                 'bg-primary text-on-primary shadow-sm' => $tab['active'],
                                 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-primary' => ! $tab['active'],
                             ])
@@ -66,11 +65,13 @@
             <div class="tab-pane flex flex-col gap-12" id="tab-info" role="tabpanel">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
                     <div class="lg:col-span-5 flex flex-col gap-space-md">
-                        <div class="relative rounded-xl overflow-hidden shadow-md group">
+                        <div class="relative aspect-[16/10] rounded-xl overflow-hidden shadow-md group">
+                            {{-- Tambah loading="lazy" dan aspect-[16/10] agar proporsional di semua layar --}}
                             <img
                                 src="{{ asset('images/profil-fasad.jpg') }}"
                                 alt="Tampak depan arsitektur Masjid Jami' Al-Muhajirin RGTC Cakung Barat"
-                                class="w-full h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             />
                             <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent flex items-end p-6">
                                 <div class="text-on-primary">
@@ -91,7 +92,7 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 bg-surface-container-lowest p-6 lg:p-10 rounded-xl shadow-sm flex flex-col justify-between">
+                    <div class="lg:col-span-7 bg-surface-container-lowest p-5 sm:p-6 lg:p-10 rounded-xl shadow-sm flex flex-col justify-between">
                         <div class="flex flex-col gap-space-md">
                             <div class="flex items-center gap-2">
                                 <span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
@@ -108,7 +109,8 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-4 pt-6 mt-6 bg-surface-container-low p-4 rounded-lg">
+                        {{-- Milestone: 1 kolom di HP agar teks tidak terhimpit di 320-360px --}}
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 mt-6 bg-surface-container-low p-4 rounded-lg">
                             <div class="flex flex-col">
                                 <span class="font-headline-sm text-headline-sm text-primary">1998</span>
                                 <span class="font-label-sm text-label-sm text-on-surface-variant">Pendirian Musholla Perdana</span>
@@ -170,7 +172,7 @@
 
                 {{-- Lokasi & Kontak Cepat --}}
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-                    <div class="lg:col-span-7 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-4">
+                    <div class="lg:col-span-7 bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-sm flex flex-col gap-4">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <div>
                                 <h3 class="font-title-lg text-title-lg text-primary">Akses &amp; Lokasi Geografis</h3>
@@ -180,14 +182,15 @@
                                 href="https://www.google.com/maps/search/?api=1&query=Masjid+Al-Muhajirin+RGTC"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md hover:bg-secondary-container transition-colors"
+                                class="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md hover:bg-secondary-container transition-colors"
                             >
                                 <span class="material-symbols-outlined text-[18px]">open_in_new</span>
                                 <span>Buka Google Maps</span>
                             </a>
                         </div>
 
-                        <div class="w-full h-80 rounded-xl overflow-hidden shadow-inner relative bg-surface-container">
+                        {{-- Aspect ratio responsif agar peta proporsional di portrait maupun landscape HP --}}
+                        <div class="w-full aspect-[4/3] sm:aspect-video max-h-[360px] rounded-xl overflow-hidden shadow-inner relative bg-surface-container">
                             <iframe
                                 title="Peta Lokasi Masjid Al-Muhajirin RGTC"
                                 src="https://maps.google.com/maps?q=Masjid+Al-Muhajirin+RGTC&t=&z=17&ie=UTF8&iwloc=&output=embed"
@@ -240,9 +243,9 @@
                                     <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
                                         <span class="material-symbols-outlined text-[20px]">email</span>
                                     </div>
-                                    <div>
+                                    <div class="min-w-0">
                                         <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Surel Korespondensi</span>
-                                        <p class="font-title-sm text-title-sm text-on-surface">sekretariat@almuhajirin-cakung.id</p>
+                                        <p class="font-title-sm text-title-sm text-on-surface break-all sm:break-normal">sekretariat@almuhajirin-cakung.id</p>
                                     </div>
                                 </div>
                             </div>
@@ -252,7 +255,7 @@
                             href="https://wa.me/6281318380167?text=Assalamu'alaikum%20Pengurus%20Masjid%20Al-Muhajirin"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-lg text-label-lg shadow-sm"
+                            class="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-lg text-label-lg shadow-sm"
                         >
                             <span class="material-symbols-outlined text-[20px]">chat</span>
                             <span>Hubungi Sekretariat via WhatsApp</span>
@@ -279,7 +282,7 @@
                                     type="button"
                                     data-accordion-toggle="{{ $article['id'] }}"
                                     aria-expanded="false"
-                                    class="w-full flex items-center justify-between p-5 text-left hover:bg-surface-container-high transition-colors"
+                                    class="w-full min-h-[44px] flex items-center justify-between gap-3 p-4 sm:p-5 text-left hover:bg-surface-container-high transition-colors"
                                 >
                                     <div class="flex items-center gap-4">
                                         <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm shrink-0">
@@ -318,7 +321,7 @@
                             href="https://wa.me/6281318380167?text=Assalamu'alaikum%2C%20mohon%20salinan%20PDF%20AD/ART%20DKM%20Al-Muhajirin"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-surface-container-lowest text-primary hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all font-label-lg text-label-lg shadow-sm"
+                            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-surface-container-lowest text-primary hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all font-label-lg text-label-lg shadow-sm"
                         >
                             <span class="material-symbols-outlined text-[20px]">download</span>
                             <span>Minta Salinan Resmi AD/ART</span>
@@ -341,16 +344,18 @@
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+                {{-- Grid 1 kolom HP, 2 kolom tablet portrait, 4 kolom tablet landscape & desktop --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
                     @foreach ($asatidz as $ustadz)
                         <div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group">
                             <div>
-                                <div class="relative h-64 overflow-hidden bg-surface-container">
+                                {{-- Aspect 4:3 + object-top menjaga bagian kepala potret tidak terpotong --}}
+                                <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container">
                                     <img
                                         src="{{ asset($ustadz['image']) }}"
                                         alt="{{ $ustadz['alt'] }}"
                                         loading="lazy"
-                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                        class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                     />
                                     <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-primary text-tertiary-fixed font-label-sm text-label-sm">
                                         {{ $ustadz['specialty'] }}
@@ -471,9 +476,10 @@
                                     </div>
 
                                     @if (count($division['members']) > 0)
+                                        {{-- 1 kolom di HP agar nama & peran organisasi tidak terjepit --}}
                                         <div @class([
                                             'grid gap-3 w-full pt-2 border-t-2 border-secondary/35',
-                                            'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' => count($division['members']) === 5,
+                                            'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5' => count($division['members']) === 5,
                                             'grid-cols-1 sm:grid-cols-2' => count($division['members']) === 2,
                                             'grid-cols-1 max-w-xs mx-auto' => count($division['members']) === 1,
                                         ])>
@@ -496,7 +502,7 @@
 
             {{-- TAB 5: PROGRAM KERJA --}}
             <div class="tab-pane hidden flex-col gap-8" id="tab-program" role="tabpanel">
-                <div class="bg-surface-container-lowest p-6 lg:p-10 rounded-xl shadow-sm">
+                <div class="bg-surface-container-lowest p-5 sm:p-6 lg:p-10 rounded-xl shadow-sm">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6">
                         <div>
                             <span class="font-label-md text-label-md text-tertiary uppercase tracking-wider">Roadmap Kemakmuran Masjid</span>
@@ -518,12 +524,12 @@
 
                     <div class="space-y-4">
                         @foreach ($workPrograms as $program)
-                            <div class="p-5 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface-container transition-colors">
-                                <div class="flex items-start gap-4">
+                            <div class="p-4 sm:p-5 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+                                <div class="flex items-start gap-3 sm:gap-4 min-w-0">
                                     <div class="w-12 h-12 rounded-lg {{ $program['iconBoxClass'] }} flex items-center justify-center shrink-0">
                                         <span class="material-symbols-outlined text-[24px]">{{ $program['icon'] }}</span>
                                     </div>
-                                    <div class="space-y-1">
+                                    <div class="space-y-1 min-w-0">
                                         <div class="flex items-center gap-3 flex-wrap">
                                             <h3 class="font-title-md text-title-md text-primary font-bold">{{ $program['title'] }}</h3>
                                             <span class="px-2.5 py-0.5 rounded-full {{ $program['badgeClass'] }} font-label-sm text-label-sm font-bold flex items-center gap-1">

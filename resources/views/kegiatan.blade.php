@@ -23,7 +23,7 @@
                                 type="button"
                                 data-filter-category="{{ $category === 'Semua' ? 'all' : $category }}"
                                 @class([
-                                    'px-space-md py-space-xs rounded-full font-label-md text-label-md transition-colors',
+                                    'min-h-[44px] px-space-md py-2 rounded-full font-label-md text-label-md transition-colors inline-flex items-center',
                                     'bg-primary text-on-primary' => $loop->first,
                                     'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-primary' => ! $loop->first,
                                 ])
@@ -34,7 +34,8 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+                {{-- Grid 1 kolom HP, 2 kolom tablet portrait, 3 kolom tablet landscape & desktop --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
                     @foreach ($activities as $activity)
                         <x-activity-card :activity="$activity" data-activity-category="{{ $activity['category'] }}" />
                     @endforeach

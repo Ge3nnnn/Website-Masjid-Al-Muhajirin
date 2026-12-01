@@ -58,7 +58,7 @@
 
         {{-- Interactive Floating Prayer Schedule Widget --}}
         <section class="relative w-full max-w-[1280px] mx-auto px-margin-mobile lg:px-margin -mt-16 z-20" aria-label="Jadwal Sholat Harian">
-            <div class="w-full bg-surface-container-lowest rounded-xl shadow-xl p-space-lg flex flex-col gap-space-md">
+            <div class="w-full bg-surface-container-lowest rounded-xl shadow-xl p-4 sm:p-space-lg flex flex-col gap-space-md">
                 {{-- Widget Header: Calendar & Dynamic Next Prayer Tracker --}}
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-xs">
                     <div class="flex items-center gap-space-sm">
@@ -114,14 +114,15 @@
 
                 <a
                     href="{{ route('kegiatan') }}"
-                    class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary hover:bg-secondary-container hover:text-on-secondary-container font-label-lg text-label-lg transition-all self-start md:self-auto"
+                    class="min-h-[44px] inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary hover:bg-secondary-container hover:text-on-secondary-container font-label-lg text-label-lg transition-all self-start md:self-auto"
                 >
                     <span>Lihat Semua Kegiatan</span>
                     <span class="material-symbols-outlined text-[18px]">trending_flat</span>
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+            {{-- Grid responsif: 1 kolom HP, 2 kolom tablet portrait, 3 kolom tablet landscape & desktop --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
                 @foreach ($activities as $activity)
                     <x-activity-card :activity="$activity" />
                 @endforeach
@@ -130,7 +131,7 @@
 
         {{-- Ringkasan Saldo Kas Bulan Ini & Program Renovasi --}}
         <section id="keuangan" class="w-full max-w-[1280px] mx-auto px-margin-mobile lg:px-margin mt-space-xl mb-space-xl scroll-mt-24">
-            <div class="bg-surface-container-low rounded-xl p-space-lg lg:p-space-xl flex flex-col gap-space-lg">
+            <div class="bg-surface-container-low rounded-xl p-4 sm:p-space-lg lg:p-space-xl flex flex-col gap-space-lg">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-xs">
                     <div class="flex flex-col gap-space-xs">
                         <div class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm uppercase tracking-wider font-bold">
@@ -143,7 +144,7 @@
 
                     <a
                         href="{{ route('laporan') }}"
-                        class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-primary shadow-sm hover:bg-secondary-fixed hover:text-on-secondary-fixed font-label-md text-label-md transition-all self-start md:self-auto"
+                        class="min-h-[44px] inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-primary shadow-sm hover:bg-secondary-fixed hover:text-on-secondary-fixed font-label-md text-label-md transition-all self-start md:self-auto"
                     >
                         <span>Lihat Rincian Laporan Keuangan Lengkap</span>
                         <span class="material-symbols-outlined text-[18px]">receipt_long</span>
@@ -154,14 +155,14 @@
                     {{-- Quick Stat Pills (7 cols) --}}
                     <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-space-md">
                         {{-- Saldo Terkini --}}
-                        <div class="sm:col-span-3 p-space-lg rounded-xl bg-primary text-on-primary shadow-md flex flex-col justify-between gap-space-md relative overflow-hidden">
+                        <div class="sm:col-span-3 p-5 sm:p-space-lg rounded-xl bg-primary text-on-primary shadow-md flex flex-col justify-between gap-space-md relative overflow-hidden">
                             <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-secondary/30 blur-2xl pointer-events-none" aria-hidden="true"></div>
                             <div class="flex items-center justify-between text-primary-fixed-dim">
                                 <span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Total Saldo Kas Terkini</span>
                                 <span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
                             </div>
                             <div class="flex flex-col">
-                                <span class="font-display text-display-mobile sm:text-display text-surface-container-lowest leading-none">{{ $financeSummary['balance'] }}</span>
+                                <span class="font-display text-display-mobile sm:text-display text-surface-container-lowest leading-none tabular-nums">{{ $financeSummary['balance'] }}</span>
                                 <span class="font-body-sm text-body-sm text-primary-fixed-dim mt-space-xs">{{ $financeSummary['balanceNote'] }}</span>
                             </div>
                             <div class="flex items-center gap-space-xs text-tertiary-fixed font-label-sm text-label-sm">
@@ -248,14 +249,14 @@
                             href="https://www.google.com/maps/search/?api=1&query=Masjid+Al-Muhajirin+RGTC"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary font-label-md text-label-md inline-flex items-center gap-space-xs hover:bg-primary transition-all"
+                            class="min-h-[44px] px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary font-label-md text-label-md inline-flex items-center gap-space-xs hover:bg-primary transition-all"
                         >
                             <span class="material-symbols-outlined text-[18px]">directions</span>
                             <span>Buka Google Maps</span>
                         </a>
                         <a
                             href="{{ route('fasilitas') }}"
-                            class="px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary font-label-md text-label-md inline-flex items-center gap-space-xs hover:bg-surface-container-highest transition-all"
+                            class="min-h-[44px] px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary font-label-md text-label-md inline-flex items-center gap-space-xs hover:bg-surface-container-highest transition-all"
                         >
                             <span class="material-symbols-outlined text-[18px]">domain</span>
                             <span>Jelajahi Fasilitas</span>

@@ -54,6 +54,24 @@ function initMobileMenu() {
     mobileNav.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => setOpen(false));
     });
+
+    // Tutup menu seluler saat menekan Escape atau mengetuk di luar header pada perangkat sentuh
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !mobileNav.classList.contains('hidden')) {
+            setOpen(false);
+            toggleBtn.focus();
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (mobileNav.classList.contains('hidden')) {
+            return;
+        }
+        const header = toggleBtn.closest('header');
+        if (header && !header.contains(event.target)) {
+            setOpen(false);
+        }
+    });
 }
 
 function initProfileTabs() {

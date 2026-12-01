@@ -17,8 +17,9 @@
     </div>
 
     <div class="max-w-[1280px] mx-auto relative z-10 flex flex-col gap-space-sm">
+        {{-- Tambah tinggi sentuh minimum 44px pada tautan breadcrumb Beranda --}}
         <nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-label-md text-label-md text-surface-variant">
-            <a href="{{ route('home') }}" class="hover:text-tertiary-fixed transition-colors flex items-center gap-1">
+            <a href="{{ route('home') }}" class="hover:text-tertiary-fixed transition-colors inline-flex items-center gap-1 min-h-[44px] py-2 -my-2">
                 <span class="material-symbols-outlined text-[16px]">home</span>
                 <span>Beranda</span>
             </a>

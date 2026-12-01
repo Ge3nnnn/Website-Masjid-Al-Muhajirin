@@ -52,7 +52,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 flex justify-center bg-surface-container-low p-space-lg rounded-xl">
+                <div class="lg:col-span-5 flex justify-center bg-surface-container-low p-4 sm:p-space-lg rounded-xl">
                     <x-qris-code :merchant-name="$qrisInfaq['merchantName']" :nmid="$qrisInfaq['nmid']" />
                 </div>
             </div>
@@ -64,7 +64,8 @@
                     <h2 class="font-headline-md text-headline-md text-primary mt-1">Nomor Rekening Resmi DKM Al-Muhajirin</h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+                {{-- Grid 1 kolom HP, 2 kolom tablet portrait, 3 kolom tablet landscape & desktop --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
                     @foreach ($bankAccounts as $account)
                         <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
                             <div class="flex flex-col gap-space-xs">
@@ -72,7 +73,7 @@
                                 <h3 class="font-title-lg text-title-lg text-primary">{{ $account['bank'] }}</h3>
                                 <div class="mt-space-xs p-space-md rounded-lg bg-surface-container-low flex flex-col">
                                     <span class="font-label-sm text-label-sm text-on-surface-variant">Nomor Rekening</span>
-                                    <span class="font-headline-sm text-headline-sm text-on-surface tracking-wide">{{ $account['accountNumber'] }}</span>
+                                    <span class="font-headline-sm text-headline-sm text-on-surface tracking-wide tabular-nums break-all">{{ $account['accountNumber'] }}</span>
                                     <span class="font-label-md text-label-md text-secondary mt-1">a.n. {{ $account['accountHolder'] }}</span>
                                 </div>
                                 <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">{{ $account['note'] }}</p>
@@ -92,7 +93,7 @@
             </div>
 
             {{-- Pillars of Accountability --}}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
                 @foreach ($distributionPillars as $pillar)
                     <div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-xs">
                         <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center">

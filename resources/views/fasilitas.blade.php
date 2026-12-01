@@ -24,8 +24,9 @@
                 @foreach ($facilities as $facility)
                     <article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
                         <div class="flex flex-col gap-space-sm">
-                            <div class="flex items-center justify-between">
-                                <div class="w-12 h-12 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+                            {{-- Flex-wrap mencegah badge kapasitas panjang bertabrakan dengan ikon di 320px --}}
+                            <div class="flex items-center justify-between flex-wrap gap-space-sm">
+                                <div class="w-12 h-12 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[26px]">{{ $facility['icon'] }}</span>
                                 </div>
                                 <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
@@ -37,7 +38,8 @@
                             <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{{ $facility['description'] }}</p>
                         </div>
 
-                        <ul class="pt-space-sm border-t border-outline-variant/40 flex flex-col gap-space-xs font-label-md text-label-md text-on-surface-variant">
+                        {{-- Gunakan text-body-sm agar daftar fasilitas minimal 16px di HP --}}
+                        <ul class="pt-space-sm border-t border-outline-variant/40 flex flex-col gap-space-xs font-body-sm text-body-sm md:font-label-md md:text-label-md text-on-surface-variant">
                             @foreach ($facility['highlights'] as $highlight)
                                 <li class="flex items-center gap-space-xs">
                                     <span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
@@ -57,14 +59,15 @@
                     </div>
                     <a
                         href="{{ route('profil') }}"
-                        class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-primary hover:bg-secondary-fixed font-label-md text-label-md transition-colors self-start md:self-auto"
+                        class="min-h-[44px] inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-primary hover:bg-secondary-fixed font-label-md text-label-md transition-colors self-start md:self-auto"
                     >
                         <span>Lihat Struktur Pengurus DKM</span>
                         <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+                {{-- Grid 1 kolom HP, 2 kolom tablet portrait, 3 kolom tablet landscape & desktop --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md">
                     @foreach ($services as $service)
                         <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
                             <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">

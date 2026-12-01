@@ -42,7 +42,8 @@
     }
 @endphp
 
-<div {{ $attributes->merge(['class' => 'inline-flex flex-col items-center rounded-xl bg-surface-container-lowest p-space-md border border-outline-variant/60 shadow-sm']) }}>
+{{-- Ukuran QRIS responsif agar tetap muat di 320px tanpa overflow --}}
+<div {{ $attributes->merge(['class' => 'inline-flex flex-col items-center max-w-full rounded-xl bg-surface-container-lowest p-4 sm:p-space-md border border-outline-variant/60 shadow-sm']) }}>
     <div class="w-full flex items-center justify-between gap-space-xs pb-space-xs mb-space-xs border-b border-outline-variant/40">
         <span class="font-label-sm text-label-sm font-bold tracking-wider uppercase text-primary">QRIS</span>
         <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
@@ -50,10 +51,10 @@
         </span>
     </div>
 
-    <div class="relative p-2 bg-surface-container-lowest rounded-lg">
+    <div class="relative p-2 bg-surface-container-lowest rounded-lg w-full max-w-[11rem]">
         <svg
             viewBox="0 0 {{ $size }} {{ $size }}"
-            class="w-40 h-40 sm:w-44 sm:h-44"
+            class="w-full h-auto aspect-square"
             role="img"
             aria-label="Kode QR Dummy Infaq {{ $merchantName }}"
         >
@@ -72,7 +73,7 @@
     </div>
 
     <div class="mt-space-xs text-center">
-        <p class="font-label-sm text-label-sm font-bold text-on-surface leading-tight">{{ $merchantName }}</p>
-        <p class="font-label-sm text-label-sm text-on-surface-variant">NMID: {{ $nmid }}</p>
+        <span class="block font-label-md text-label-md font-bold text-on-surface leading-tight">{{ $merchantName }}</span>
+        <span class="block font-label-sm text-label-sm text-on-surface-variant mt-0.5">NMID: {{ $nmid }}</span>
     </div>
 </div>
