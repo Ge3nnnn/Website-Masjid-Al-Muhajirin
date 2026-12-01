@@ -27,37 +27,37 @@
     --font-label-md: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-label-sm: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* Typography Scale */
-    --text-display: 3rem;
-    --text-display--line-height: 3.75rem;
+    /* Typography Scale (fluid clamp untuk skala responsif lintas perangkat) */
+    --text-display: clamp(2rem, 1.4rem + 2.5vw, 3rem);
+    --text-display--line-height: 1.25;
     --text-display--letter-spacing: -0.02em;
     --text-display--font-weight: 700;
 
-    --text-display-mobile: 2rem;
-    --text-display-mobile--line-height: 2.5rem;
+    --text-display-mobile: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+    --text-display-mobile--line-height: 1.25;
     --text-display-mobile--letter-spacing: -0.01em;
     --text-display-mobile--font-weight: 700;
 
-    --text-headline-lg: 2.25rem;
-    --text-headline-lg--line-height: 3rem;
+    --text-headline-lg: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
+    --text-headline-lg--line-height: 1.3;
     --text-headline-lg--letter-spacing: -0.01em;
     --text-headline-lg--font-weight: 700;
 
-    --text-headline-lg-mobile: 1.625rem;
-    --text-headline-lg-mobile--line-height: 2.125rem;
+    --text-headline-lg-mobile: clamp(1.375rem, 1.15rem + 1.1vw, 1.625rem);
+    --text-headline-lg-mobile--line-height: 1.3;
     --text-headline-lg-mobile--letter-spacing: -0.01em;
     --text-headline-lg-mobile--font-weight: 700;
 
-    --text-headline-md: 1.75rem;
-    --text-headline-md--line-height: 2.375rem;
+    --text-headline-md: clamp(1.375rem, 1.1rem + 1.1vw, 1.75rem);
+    --text-headline-md--line-height: 1.35;
     --text-headline-md--font-weight: 700;
 
-    --text-headline-md-mobile: 1.375rem;
-    --text-headline-md-mobile--line-height: 1.875rem;
+    --text-headline-md-mobile: clamp(1.25rem, 1.05rem + 0.9vw, 1.375rem);
+    --text-headline-md-mobile--line-height: 1.35;
     --text-headline-md-mobile--font-weight: 700;
 
-    --text-headline-sm: 1.375rem;
-    --text-headline-sm--line-height: 1.875rem;
+    --text-headline-sm: clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem);
+    --text-headline-sm--line-height: 1.35;
     --text-headline-sm--font-weight: 700;
 
     --text-title-lg: 1.25rem;
@@ -158,14 +158,14 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
 
-    /* Semantic Spacing */
+    /* Semantic Spacing (fluid pada layar kecil agar ruang konten tetap lega) */
     --spacing-space-xs: 0.25rem;
     --spacing-space-sm: 0.5rem;
     --spacing-space-md: 1rem;
     --spacing-space-lg: 1.5rem;
-    --spacing-space-xl: 2.5rem;
-    --spacing-margin: 2.5rem;
-    --spacing-margin-mobile: 1.25rem;
+    --spacing-space-xl: clamp(1.75rem, 3vw, 2.5rem);
+    --spacing-margin: clamp(1.5rem, 3vw, 2.5rem);
+    --spacing-margin-mobile: clamp(0.875rem, 3.5vw, 1.25rem);
     --spacing-gutter: 1.5rem;
     --spacing-gutter-mobile: 1rem;
 }
@@ -179,10 +179,24 @@
     body {
         margin: 0;
         padding: 0;
+        /* Cegah scroll horizontal akibat dekorasi tanpa mematahkan position: sticky */
+        overflow-x: clip;
     }
 
     body {
         overscroll-behavior: none;
+    }
+
+    /* Pastikan teks isi minimal 16px dan label tetap nyaman dibaca di HP */
+    @media (max-width: 767px) {
+        :root {
+            --text-body-sm: 1rem;
+            --text-body-sm--line-height: 1.55rem;
+            --text-label-md: 0.875rem;
+            --text-label-md--line-height: 1.25rem;
+            --text-label-sm: 0.75rem;
+            --text-label-sm--line-height: 1.125rem;
+        }
     }
 
     main > :first-child {
@@ -194,10 +208,21 @@
     }
 }
 
-.material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-}
+@layer components {
+    /* Batasi lebar kotak ikon Material Symbols di @layer components agar utilitas hidden tetap bekerja */
+    .material-symbols-outlined {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1em;
+        height: 1em;
+        line-height: 1;
+        overflow: hidden;
+        flex-shrink: 0;
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
 
-.material-symbols-filled {
-    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    .material-symbols-filled {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
 }
